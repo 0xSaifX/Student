@@ -17,6 +17,7 @@ const Announcements = () => {
     priority: 'medium'
   })
   const [courses, setCourses] = useState([])
+  const [selectedCourse, setSelectedCourse] = useState('')
 
   useEffect(() => {
     fetchAnnouncements()
@@ -57,6 +58,11 @@ const Announcements = () => {
     } catch (error) {
       toast.error(error.message || 'Failed to post announcement')
     }
+  }
+
+  const handleCourseChange = (e) => {
+    setSelectedCourse(e.target.value)
+    setFormData({ ...formData, course: e.target.value })
   }
 
   const getPriorityColor = (priority) => {
@@ -109,7 +115,7 @@ const Announcements = () => {
                   required
                   className="input-field"
                   value={formData.course}
-                  onChange={(e) => setFormData({ ...formData, course: e.target.value })}
+                  onChange={handleCourseChange}
                 >
                   <option value="">Select a course</option>
                   {courses.map((course) => (

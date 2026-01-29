@@ -12,6 +12,7 @@ const Attendance = () => {
   const [courses, setCourses] = useState([])
   const [loading, setLoading] = useState(false)
   const [showQRScanner, setShowQRScanner] = useState(false)
+  const [selectedCourse, setSelectedCourse] = useState('')
 
   useEffect(() => {
     if (isLecturer) {
@@ -72,6 +73,10 @@ const Attendance = () => {
     }
   }
 
+  const handleCourseChange = (e) => {
+    setSelectedCourse(e.target.value)
+  }
+
   return (
     <div className="min-h-screen py-4 sm:py-6 md:py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
@@ -110,13 +115,8 @@ const Attendance = () => {
                   <select
                     id="courseSelect"
                     className="input-field"
-                    onChange={(e) => {
-                      const courseId = e.target.value
-                      if (courseId) {
-                        // Store for use in buttons
-                        window.selectedCourseId = courseId
-                      }
-                    }}
+                    value={selectedCourse}
+                    onChange={handleCourseChange}
                   >
                     <option value="">Select a course</option>
                     {courses.map((course) => (
@@ -130,8 +130,7 @@ const Attendance = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <button
                     onClick={() => {
-                      const courseId = document.getElementById('courseSelect').value
-                      if (courseId) generateQRCode(courseId)
+                      if (selectedCourse) generateQRCode(selectedCourse)
                       else toast.error('Please select a course first')
                     }}
                     className="btn-primary flex items-center justify-center space-x-2 text-sm sm:text-base"
@@ -142,8 +141,7 @@ const Attendance = () => {
 
                   <button
                     onClick={() => {
-                      const courseId = document.getElementById('courseSelect').value
-                      if (courseId) oneClickAttendance(courseId)
+                      if (selectedCourse) oneClickAttendance(selectedCourse)
                       else toast.error('Please select a course first')
                     }}
                     className="btn-primary flex items-center justify-center space-x-2 text-sm sm:text-base"

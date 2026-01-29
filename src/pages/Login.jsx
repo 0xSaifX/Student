@@ -50,7 +50,7 @@ const Login = () => {
           </p>
         </div>
         <form className="mt-6 sm:mt-8 space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
-          <div className="rounded-md shadow-sm -space-y-px">
+          <div className="rounded-md shadow-sm   -space-y-px" >
             <div>
               <label htmlFor="email" className="sr-only">
                 Email address
